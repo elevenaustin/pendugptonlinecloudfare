@@ -40,7 +40,7 @@ export const createRazorpayOrder = createServerFn({ method: "POST" })
         process.env.VITE_RAZORPAY_KEY_ID ||
         siteConfig.razorpay.keyId;
       const secretKey =
-        process.env.RAZORPAY_KEY_SECRET || "1ofBzwOCAqLPn7M6iQG616hx";
+        process.env.RAZORPAY_KEY_SECRET || "MDmtKoclnCCIPis7VzhhX5OZ";
 
       // Security Check: Verify student completed >= 95% (815s) of training before allowing order creation
       const { verifyNextStepAccess } = await import("./video.functions");
@@ -170,7 +170,7 @@ export const recordPayment = createServerFn({ method: "POST" })
         process.env.VITE_RAZORPAY_KEY_ID ||
         siteConfig.razorpay.keyId;
       const secretKey =
-        process.env.RAZORPAY_KEY_SECRET || "1ofBzwOCAqLPn7M6iQG616hx";
+        process.env.RAZORPAY_KEY_SECRET || "MDmtKoclnCCIPis7VzhhX5OZ";
 
       // 1. Verify Payment Signature
       let isVerified = false;
@@ -377,7 +377,7 @@ export const syncRazorpayPayments = createServerFn({ method: "POST" })
         process.env.VITE_RAZORPAY_KEY_ID ||
         siteConfig.razorpay.keyId;
       const secretKey =
-        process.env.RAZORPAY_KEY_SECRET || "1ofBzwOCAqLPn7M6iQG616hx";
+        process.env.RAZORPAY_KEY_SECRET || "MDmtKoclnCCIPis7VzhhX5OZ";
       const auth = Buffer.from(`${keyId}:${secretKey}`).toString("base64");
 
       // Fetch existing landing page orders that need reconciliation

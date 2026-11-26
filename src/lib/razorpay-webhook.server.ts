@@ -26,7 +26,7 @@ export async function handleRazorpayWebhook(request: Request): Promise<Response>
   const webhookSecret =
     process.env.RAZORPAY_WEBHOOK_SECRET ||
     process.env.RAZORPAY_KEY_SECRET ||
-    "1ofBzwOCAqLPn7M6iQG616hx";
+    "MDmtKoclnCCIPis7VzhhX5OZ";
 
   // 1. Verify HMAC-SHA256 Signature using timing-safe comparison
   const expectedSignature = crypto
