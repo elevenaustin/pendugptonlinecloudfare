@@ -52,6 +52,9 @@ export function TrainingScreen() {
 
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [progress, setProgress] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(858);
+  const [maxWatched, setMaxWatched] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
   const isRedirectingRef = useRef(false);
@@ -94,12 +97,15 @@ export function TrainingScreen() {
         if (typeof saved.watched === "number" && !isNaN(saved.watched)) {
           savedWatched = Math.max(0, saved.watched);
           watchedRef.current = savedWatched;
+          setMaxWatched(savedWatched);
         }
         if (typeof saved.lastPosition === "number" && !isNaN(saved.lastPosition)) {
           savedPosition = Math.max(0, saved.lastPosition);
           lastPositionRef.current = savedPosition;
+          setCurrentTime(savedPosition);
         } else {
           lastPositionRef.current = savedWatched;
+          setCurrentTime(savedWatched);
         }
         if (typeof saved.progress === "number" && !isNaN(saved.progress)) {
           savedProgress = Math.min(1, Math.max(0, saved.progress));
@@ -157,8 +163,10 @@ export function TrainingScreen() {
             }
             if (res.progress.lastPosition > lastPositionRef.current) {
               lastPositionRef.current = res.progress.lastPosition;
+              setCurrentTime(res.progress.lastPosition);
               if (res.progress.lastPosition > watchedRef.current) {
                 watchedRef.current = res.progress.lastPosition;
+                setMaxWatched(res.progress.lastPosition);
               }
               // If player is already initialized, resume immediately from remote position
               if (playerRef.current && res.progress.lastPosition > 1) {
@@ -481,13 +489,19 @@ export function TrainingScreen() {
 
       player.on("loaded", async () => {
         try {
-          const duration = await player.getDuration();
-          durationRef.current = duration;
+          const dur = await player.getDuration();
+          if (dur) {
+            durationRef.current = dur;
+            setDuration(dur);
+          }
 
           // Resume video from the exact timestamp where the user left off
           const resumeTime = lastPositionRef.current || watchedRef.current;
-          if (resumeTime > 1 && resumeTime < duration) {
+          if (resumeTime > 1 && resumeTime < (dur || 858)) {
             await player.setCurrentTime(resumeTime);
+            setCurrentTime(resumeTime);
+          } else {
+            setCurrentTime(0);
           }
 
           // Start instant playback (< 1 second)
@@ -579,9 +593,12 @@ export function TrainingScreen() {
       });
 
       player.on("timeupdate", (data: { seconds: number; percent: number; duration: number }) => {
-        durationRef.current = data.duration || durationRef.current;
+        const vidDuration = data.duration || durationRef.current || 858;
+        durationRef.current = vidDuration;
+        setDuration(vidDuration);
+
         const currentSeconds = data.seconds;
-        lastPositionRef.current = currentSeconds;
+        setCurrentTime(currentSeconds);
         setIsBuffering(false);
         setHasStarted(true);
 
@@ -605,17 +622,17 @@ export function TrainingScreen() {
           return;
         }
 
+        lastPositionRef.current = currentSeconds;
+
         // Genuine watch time accumulation
         if (currentSeconds > watchedRef.current) {
           watchedRef.current = currentSeconds;
+          setMaxWatched(currentSeconds);
         }
 
         const calculatedProgress =
-          durationRef.current > 0 ? currentSeconds / durationRef.current : data.percent;
-        const p = Math.min(
-          Math.max(calculatedProgress, watchedRef.current / (durationRef.current || 1)),
-          1,
-        );
+          vidDuration > 0 ? watchedRef.current / vidDuration : data.percent;
+        const p = Math.min(1, Math.max(0, calculatedProgress));
         setProgress(p);
 
         for (const m of [25, 50, 75]) {
@@ -627,8 +644,8 @@ export function TrainingScreen() {
 
         if (p >= completionThreshold) {
           handleCompletion();
-          // If playback naturally finishes to the end (within 1.2s of video duration)
-          if (durationRef.current > 0 && currentSeconds >= durationRef.current - 1.2) {
+          // If playback naturally finishes to the end (within 1.5s of video duration)
+          if (vidDuration > 0 && currentSeconds >= vidDuration - 1.5) {
             handleCompletionAndRedirect();
           }
         } else {
@@ -746,10 +763,43 @@ export function TrainingScreen() {
       const current = await playerRef.current.getCurrentTime();
       const newTime = Math.max(0, current - 10);
       lastPositionRef.current = newTime;
+      setCurrentTime(newTime);
       await playerRef.current.setCurrentTime(newTime);
       persist(progress, isCompleted, newTime);
     } catch {
       /* fallback */
+    }
+  };
+
+  const formatTime = (secs: number) => {
+    const s = Math.floor(secs || 0);
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m.toString().padStart(2, "0")}:${rem.toString().padStart(2, "0")}`;
+  };
+
+  const handleTimelineClick = async (e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    handleUserActivity();
+    const player = playerRef.current;
+    const dur = durationRef.current || duration || 858;
+    if (!player || dur <= 0) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const targetSeconds = ratio * dur;
+
+    // Strict Anti-Skip: Allow jumping backwards or up to furthest watched point (+ 1.5s)
+    const allowedMax = Math.min(dur, watchedRef.current + 1.5);
+    const safeTarget = Math.min(targetSeconds, allowedMax);
+
+    try {
+      await player.setCurrentTime(safeTarget);
+      lastPositionRef.current = safeTarget;
+      setCurrentTime(safeTarget);
+      persist(progress, isCompleted, safeTarget, true);
+    } catch {
+      /* ignore */
     }
   };
 
@@ -866,7 +916,7 @@ export function TrainingScreen() {
               {/* Vimeo Iframe with Fast Autoplay & Low-Bandwidth Adaptive Stream */}
               <iframe
                 ref={iframeRef}
-                src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&muted=1&playsinline=1&controls=0&badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&sidedock=0&dnt=1&quality=auto`}
+                src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&muted=1&playsinline=1&controls=0&badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&sidedock=0&dnt=1&quality=auto&transparent=0&preload=auto`}
                 className="absolute inset-0 h-full w-full border-0 pointer-events-none"
                 loading="eager"
                 allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
@@ -952,11 +1002,28 @@ export function TrainingScreen() {
                   showControls || !isPlaying ? "opacity-100" : "opacity-0 pointer-events-none"
                 }`}
               >
-                {/* Top Progression Bar of the Video Overlay */}
-                <div className="w-full h-2 sm:h-2.5 rounded-full bg-white/20 overflow-hidden mb-3 shadow-inner">
+                {/* Sleek Minimal Video Timeline Scrubber */}
+                <div
+                  onClick={handleTimelineClick}
+                  className="group/timeline relative w-full h-2 sm:h-2.5 rounded-full bg-white/15 hover:bg-white/20 transition-all cursor-pointer mb-3 select-none flex items-center overflow-hidden"
+                  title="Click to seek within watched range"
+                >
+                  {/* Watched Progress Track */}
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#009944] via-[#00f076] to-[#7bffb8] shadow-[0_0_12px_rgba(0,240,118,0.7)] transition-all duration-300"
-                    style={{ width: `${pct}%` }}
+                    className="absolute inset-y-0 left-0 rounded-full bg-[#00F076]/25 transition-[width] duration-200"
+                    style={{ width: `${Math.min(100, Math.max(0, (maxWatched / (duration || 858)) * 100))}%` }}
+                  />
+
+                  {/* Current Playback Head Track - Smooth Flow without Stutter */}
+                  <div
+                    className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#00A852] to-[#00F076] transition-[width] duration-150 ease-linear shadow-[0_0_10px_rgba(0,240,118,0.8)]"
+                    style={{ width: `${Math.min(100, Math.max(0, (currentTime / (duration || 858)) * 100))}%` }}
+                  />
+
+                  {/* Scrubber Thumb Indicator */}
+                  <div
+                    className="absolute h-3 w-3 rounded-full bg-white ring-2 ring-[#00F076] shadow-md -translate-x-1/2 pointer-events-none transition-[left] duration-150 ease-linear opacity-90 group-hover/timeline:scale-110"
+                    style={{ left: `${Math.min(100, Math.max(0, (currentTime / (duration || 858)) * 100))}%` }}
                   />
                 </div>
 
@@ -1014,6 +1081,11 @@ export function TrainingScreen() {
                         </>
                       )}
                     </button>
+
+                    {/* Minimal Fluid Timestamp Display */}
+                    <span className="text-[11px] sm:text-xs font-mono font-medium text-white/80 pl-1 select-none hidden xs:inline">
+                      {formatTime(currentTime)} / {formatTime(duration || 858)}
+                    </span>
                   </div>
 
                   {/* Right: Fullscreen Button */}
@@ -1072,7 +1144,7 @@ export function TrainingScreen() {
               aria-valuemax={100}
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#00A852] via-[#00F076] to-[#7BFFB8] shadow-[0_0_18px_rgba(0,240,118,0.85)] transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#00A852] via-[#00F076] to-[#7BFFB8] shadow-[0_0_18px_rgba(0,240,118,0.85)] transition-[width] duration-200 ease-linear"
                 style={{ width: `${Math.max(2, pct)}%` }}
               />
             </div>

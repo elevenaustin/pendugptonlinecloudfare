@@ -67,7 +67,9 @@ export function RegistrationScreen() {
 
   const [isReady, setIsReady] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [selectedCountry, setSelectedCountry] = useState<Country>(countries[0]);
+  const [selectedCountry, setSelectedCountry] = useState<Country>(
+    countries[0] ?? { name: "India", code: "+91", flag: "🇮🇳", sampleLength: 10 },
+  );
   const [countryModalOpen, setCountryModalOpen] = useState(false);
   const [countrySearch, setCountrySearch] = useState("");
 
@@ -80,23 +82,11 @@ export function RegistrationScreen() {
   const [checkingContact, setCheckingContact] = useState(false);
   const [contactPrompt, setContactPrompt] = useState<string | null>(null);
 
-  // If already registered from a previous session or same browser, skip initial questions and proceed straight to training or class pricing!
+  // Always ask for form details when link is opened: never auto-skip to video or pricing on initial load
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(siteConfig.video.registrationKey) || "null");
-      if (saved && saved.registered) {
-        const isComplete = localStorage.getItem(siteConfig.video.completionKey) === "true";
-        if (isComplete) {
-          navigate({ to: "/classfeesecrettunnel" });
-        } else {
-          navigate({ to: "/training" });
-        }
-        return;
-      }
-    } catch {
-      /* ignore */
-    }
-    setIsReady(true);
+    const timer = setTimeout(() => {
+      setIsReady(true);
+    }, 100);
 
     // Warm-up & prefetch Vimeo video iframe for instant sub-second video startup on next screen
     try {
@@ -109,7 +99,9 @@ export function RegistrationScreen() {
     } catch {
       /* ignore */
     }
-  }, [navigate]);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const filteredCountries = useMemo(() => {
     if (!countrySearch.trim()) return countries;
@@ -197,7 +189,23 @@ export function RegistrationScreen() {
         return;
       }
 
-      // New unique contact: proceed to Step 2
+      // New unique contact: reset any leftover local storage video progress so new user starts from beginning!
+      try {
+        localStorage.removeItem(siteConfig.video.completionKey);
+        localStorage.setItem(
+          siteConfig.video.storageKey,
+          JSON.stringify({
+            watched: 0,
+            lastPosition: 0,
+            progress: 0,
+            complete: false,
+          }),
+        );
+      } catch {
+        /* ignore */
+      }
+
+      // Proceed to Step 2
       setStep(2);
       track("funnel_step_1_completed", { country: selectedCountry.code });
     } catch (err) {
@@ -255,6 +263,17 @@ export function RegistrationScreen() {
             suffix: whatsapp.slice(-4),
           }),
         );
+        // Ensure new user starts strictly from the beginning
+        localStorage.setItem(
+          siteConfig.video.storageKey,
+          JSON.stringify({
+            watched: 0,
+            lastPosition: 0,
+            progress: 0,
+            complete: false,
+          }),
+        );
+        localStorage.removeItem(siteConfig.video.completionKey);
       } catch {
         /* ignore */
       }
@@ -268,6 +287,11 @@ export function RegistrationScreen() {
           siteConfig.video.registrationKey,
           JSON.stringify({ registered: true, registeredAt: new Date().toISOString() }),
         );
+        localStorage.setItem(
+          siteConfig.video.storageKey,
+          JSON.stringify({ watched: 0, lastPosition: 0, progress: 0, complete: false }),
+        );
+        localStorage.removeItem(siteConfig.video.completionKey);
       } catch {
         /* ignore */
       }
@@ -342,23 +366,22 @@ export function RegistrationScreen() {
 
             {/* Step Counter Label */}
             <div className="flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#00F076]">
-              <Sparkles className="h-3.5 w-3.5" />
               <span>STEP {step} OF 3</span>
             </div>
           </div>
 
           {/* =========================================================================
-              SCREEN 1: ENTER YOUR NUMBER FOR FREE TRAINING VIDEO
+              SCREEN 1: WATCH FREE MASTERCLASS (SHORT & ATTRACTIVE TITLE & COPY)
              ========================================================================= */}
           {step === 1 && (
             <div className="animate-reveal">
               {/* Question Title & Clean Description */}
               <div>
-                <h1 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
-                  Enter your number for Free Training video
+                <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
+                  Watch Free Masterclass
                 </h1>
-                <p className="mt-2 text-sm sm:text-base font-normal text-[#A1B2A8]">
-                  Enter your mobile number to get instant access to the masterclass:
+                <p className="mt-1.5 text-xs sm:text-sm font-normal text-[#A1B2A8]">
+                  Enter your mobile number to unlock instant access
                 </p>
               </div>
 
@@ -433,11 +456,11 @@ export function RegistrationScreen() {
             <div className="animate-reveal">
               {/* Question Title & Clean Description */}
               <div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
-                  Are you male or female?
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
+                  Select Your Gender
                 </h2>
-                <p className="mt-2 text-sm sm:text-base font-normal text-[#A1B2A8]">
-                  Please select your gender to personalize your training:
+                <p className="mt-1.5 text-xs sm:text-sm font-normal text-[#A1B2A8]">
+                  Personalize your training session
                 </p>
               </div>
 
@@ -505,11 +528,11 @@ export function RegistrationScreen() {
             <div className="animate-reveal">
               {/* Question Title & Clean Description */}
               <div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
-                  Do you have a laptop or PC for work?
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
+                  Do You Have a Laptop or PC?
                 </h2>
-                <p className="mt-2 text-sm sm:text-base font-normal text-[#A1B2A8]">
-                  Select your current computer availability for building websites:
+                <p className="mt-1.5 text-xs sm:text-sm font-normal text-[#A1B2A8]">
+                  Website development device readiness
                 </p>
               </div>
 

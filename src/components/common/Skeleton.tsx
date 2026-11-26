@@ -156,33 +156,24 @@ export function NextStepSkeleton() {
           <Skeleton className="h-4 w-3/5 rounded-md" />
         </div>
 
-        {/* Action Plan Video Skeleton */}
-        <div className="mx-auto max-w-3xl rounded-3xl glass-card p-2 sm:p-3">
-          <div className="aspect-video w-full rounded-2xl skeleton-shimmer flex items-center justify-center">
-            <div className="h-16 w-16 rounded-full bg-[#00F076]/20 border border-[#00F076]/40" />
+        {/* Featured Masterclass Pricing Card Skeleton */}
+        <div className="max-w-xl mx-auto w-full">
+          <div className="rounded-[28px] sm:rounded-[36px] glass-card p-6 sm:p-9 space-y-4">
+            <Skeleton className="h-5 w-32 rounded-md" />
+            <Skeleton className="h-8 sm:h-10 w-3/4 rounded-lg" />
+            <Skeleton className="h-24 w-full rounded-2xl" />
+            <Skeleton className="h-16 w-full rounded-xl" />
+            <div className="space-y-2 pt-2">
+              <Skeleton className="h-4 w-full rounded-md" />
+              <Skeleton className="h-4 w-5/6 rounded-md" />
+              <Skeleton className="h-4 w-4/6 rounded-md" />
+              <Skeleton className="h-4 w-5/6 rounded-md" />
+            </div>
+            <Skeleton className="h-12 sm:h-14 w-full rounded-2xl mt-4" />
           </div>
         </div>
 
-        {/* Two Pricing Cards Skeleton */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-4xl mx-auto">
-          <div className="rounded-[24px] sm:rounded-[32px] glass-card p-5 sm:p-7 space-y-3">
-            <Skeleton className="h-4 w-20 rounded-md" />
-            <Skeleton className="h-6 sm:h-8 w-3/4 rounded-lg" />
-            <Skeleton className="h-8 sm:h-12 w-1/2 rounded-xl" />
-            <Skeleton className="h-16 w-full rounded-lg" />
-            <Skeleton className="h-10 sm:h-12 w-full rounded-2xl mt-4" />
-          </div>
-
-          <div className="rounded-[24px] sm:rounded-[32px] glass-card p-5 sm:p-7 space-y-3">
-            <Skeleton className="h-4 w-20 rounded-md" />
-            <Skeleton className="h-6 sm:h-8 w-3/4 rounded-lg" />
-            <Skeleton className="h-8 sm:h-12 w-1/2 rounded-xl" />
-            <Skeleton className="h-16 w-full rounded-lg" />
-            <Skeleton className="h-10 sm:h-12 w-full rounded-2xl mt-4" />
-          </div>
-        </div>
-
-        {/* Pillars Skeleton */}
+        {/* Value Pillars Skeleton */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-4xl mx-auto">
           <Skeleton className="h-24 w-full rounded-2xl" />
           <Skeleton className="h-24 w-full rounded-2xl" />
