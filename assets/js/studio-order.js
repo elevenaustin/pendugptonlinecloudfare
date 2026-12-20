@@ -293,26 +293,28 @@
         busy(false);
         doneStep.scrollIntoView({ block: "center" });
 
-        // Fire Meta Pixel Purchase event before redirecting to WhatsApp
+        // Fire Meta Pixel Purchase event and wait for delivery before redirecting to WhatsApp
         var hasPixel = !!(window.GX_PIXEL && window.GX_PIXEL.enabled && window.GX_PIXEL.track);
+        var goWhatsApp = function () {
+          if (window.location) window.location.href = waHref;
+        };
         if (hasPixel) {
-          window.GX_PIXEL.track("Purchase", {
+          var purchaseParams = {
             content_name: (C.brand && C.brand.fullName) || "GrowthX Tech AI Video Studio",
             content_ids: ["ai-video-studio"],
             content_type: "product",
             num_items: 1,
             value: result.amountRupees || 499,
             currency: CURRENCY
-          }, result.paymentId);
-        }
-
-        // Redirect customer to WhatsApp with pre-filled payment details
-        if (window.location) {
-          if (hasPixel) {
-            setTimeout(function () { window.location.href = waHref; }, 350);
+          };
+          if (typeof window.GX_PIXEL.trackAndFlush === "function") {
+            window.GX_PIXEL.trackAndFlush("Purchase", purchaseParams, result.paymentId, goWhatsApp);
           } else {
-            window.location.href = waHref;
+            window.GX_PIXEL.track("Purchase", purchaseParams, result.paymentId);
+            setTimeout(goWhatsApp, 1500);
           }
+        } else {
+          goWhatsApp();
         }
       })
       .catch(function (err) {
