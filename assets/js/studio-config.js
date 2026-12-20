@@ -23,7 +23,7 @@ window.GX_CONFIG = {
   /* ---------- Meta Pixel (Facebook Ads Conversion Tracking) ---------- */
   // Paste your Meta Pixel ID below (e.g. "1563776438570976") to enable
   // automatic PageView, ViewContent, Lead, InitiateCheckout, AddPaymentInfo & Purchase tracking.
-  metaPixelId: "",
+  metaPixelId: "1982850105619312",
 
   /* ---------- Selling system ---------- */
   // Razorpay Standard Checkout configured with Pendugpt.shop live key.
