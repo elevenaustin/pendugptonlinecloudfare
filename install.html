@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation guide (Windows 11) — GrowthX Tech AI Video Studio</title>
+  <meta name="description" content="Installation guide (Windows 11) for GrowthX Tech AI Video Studio.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/img/favicon.png?v=20261220" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/studio.css?v=7">
+  <style>
+    body { padding-bottom: 0; }
+    .legal { max-width: 760px; margin: 0 auto; padding: 64px 0 88px; }
+    .legal h1 { font-size: clamp(32px, 4vw, 46px); font-weight: 600; line-height: 1.1; }
+    .legal .updated { margin-top: 12px; font: 400 12.5px/1.4 var(--f-mono); color: var(--dim); }
+    .legal h2 { font-size: 21px; font-weight: 500; margin: 38px 0 10px; }
+    .legal p, .legal li { font-size: 15.5px; line-height: 1.75; }
+    .legal p + p { margin-top: 10px; }
+    .legal .lead { margin-top: 26px; font-size: 17px; color: var(--text); }
+    .legal ul { padding-left: 20px; margin: 8px 0 0; display: grid; gap: 6px; }
+    .legal b { color: var(--text); font-weight: 600; }
+    .legal a { color: var(--accent); text-underline-offset: 3px; }
+    .legal-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .legal-nav a { text-decoration: none; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+    .legal-nav a[aria-current="page"] { color: #fff; background: var(--accent-strong); border-color: transparent; }
+  </style>
+<style>.legal pre.code{background:#121114;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:400 13px/1.7 var(--f-mono);color:var(--text);white-space:pre}</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="logo" aria-label="GrowthX Tech AI Video Studio home">
+        <img class="logo-img" src="assets/img/growthx-tech-logo.png?v=20261220" alt="GrowthX Tech" width="107" height="34">
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="/#proof">Demo</a>
+        <a href="/#inside">What's included</a>
+        <a href="/order.html">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <a href="/order.html" class="btn btn-accent btn-sm">Get Instant Access</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap legal">
+    <h1>Installation guide (Windows 11)</h1>
+    
+    
+    
+<p class="lead">GrowthX Tech AI Video Studio runs inside Claude Code. You prepare a Windows 11 PC once (about 10 minutes). macOS and Linux: install Node.js 20+ and FFmpeg, then run <code>npm --prefix growthx ci</code> and <code>npm --prefix growthx run browser</code> in the folder.</p>
+
+<h2>1. Requirements</h2>
+<ul>
+<li>Windows 11 (Windows 10 also works), 8 GB RAM recommended, about 2 GB free disk space</li>
+<li>Internet for installation and licence activation</li>
+<li>Claude Code with your own Claude plan or API access</li>
+<li>Your licence key (<code>GX-XXXXXX-XXXXXX-XXXXXX-XXXXXX</code>) from your purchase email</li>
+</ul>
+
+<h2>2. Download and unzip</h2>
+<p>Download the ZIP from the link in your purchase email and unzip it to <code>C:\GrowthX\</code>. Avoid OneDrive, Desktop or very long folder paths.</p>
+
+<h2>3. Run the installer</h2>
+<p>Double-click <code>INSTALL-WINDOWS.cmd</code>. It checks Windows, disk space and the folder path; offers to install Node.js LTS and FFmpeg with winget; installs the render tools and the headless browser (about 150 MB); and runs the doctor.</p>
+<p>If Node.js was just installed, close the window and run the installer once more.</p>
+
+<h2>4. Activate your licence</h2>
+<pre class="code">node growthx\tools\growthx.mjs licence activate --key GX-XXXXXX-XXXXXX-XXXXXX-XXXXXX
+node growthx\tools\growthx.mjs licence status</pre>
+<p>Type the key in the terminal yourself; never paste it into an AI chat. One licence works on one computer at a time. After each successful online check the product works offline for up to 7 days.</p>
+
+<h2>5. First video</h2>
+<p>Open <code>C:\GrowthX\GrowthX Tech AI Video Studio</code> in Claude Code and type <code>setup</code>. Then try <code>/kinetic-minimal a 15 second reel about why small businesses need a website</code>.</p>
+
+<h2>6. Diagnostics</h2>
+<pre class="code">node growthx\tools\growthx.mjs doctor</pre>
+<p>Shows ✓ / ✗ for the licence, Node.js, render tools, FFmpeg, browser, fonts, optional voice and 3D tools, with the exact fix for each ✗.</p>
+
+<h2>7. Troubleshooting</h2>
+<div class="faq" style="max-width:none;margin-top:12px">
+<details><summary>node is not recognized</summary><div class="ans"><p>Install Node.js LTS (<code>winget install OpenJS.NodeJS.LTS</code>), then close and reopen the terminal or Claude Code.</p></div></details>
+<details><summary>"running scripts is disabled on this system"</summary><div class="ans"><p>Use <code>npm.cmd</code> instead of <code>npm</code>, or run <code>INSTALL-WINDOWS.cmd</code>.</p></div></details>
+<details><summary>FFmpeg not found after installing</summary><div class="ans"><p>Open a new terminal. The tools also look in the WinGet folder automatically; the doctor shows whether it was found.</p></div></details>
+<details><summary>"already active on another device"</summary><div class="ans"><p>Run <code>licence deactivate</code> on the old computer. If it is lost: <code>licence reset-device --key YOUR-KEY --email YOUR-PURCHASE-EMAIL</code> (limited per year), or contact WhatsApp support (+91 9530730233).</p></div></details>
+<details><summary>"date and time are wrong"</summary><div class="ans"><p>Settings → Time &amp; language → Date &amp; time → turn on "Set time automatically" → Sync now.</p></div></details>
+<details><summary>"the 7-day offline period has ended"</summary><div class="ans"><p>Connect to the internet and run <code>node growthx\tools\growthx.mjs licence check --online</code>.</p></div></details>
+<details><summary>The render browser closes during a render</summary><div class="ans"><p>The PC is low on memory: close other apps or add <code>--workers 1</code> to the render command.</p></div></details>
+</div>
+
+<h2>8. Moving to a new computer</h2>
+<p>Run <code>node growthx\tools\growthx.mjs licence deactivate</code> on the old computer, then activate on the new one.</p>
+
+<h2>Need help?</h2>
+<p>Message us on WhatsApp at <a href="https://wa.me/919530730233" target="_blank" rel="noopener">+91 9530730233</a> with the output of <code>node growthx\tools\growthx.mjs doctor</code> (it never shows your full key or API keys).</p>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span><img class="footer-logo" src="assets/img/growthx-tech-logo.png?v=20261220" alt="GrowthX Tech" width="69" height="22">© 2026</span>
+      <nav aria-label="Legal"><a href="legal/terms.html">Terms of Service</a><a href="legal/privacy.html">Privacy Policy</a><a href="legal/refund.html">Refund Policy</a><a href="legal/licence-agreement.html">Lifetime Licence Agreement</a><a href="legal/usage-policy.html">Acceptable Use Policy</a><a href="support.html">Support</a></nav>
+      <span class="footer-contact"><a href="https://wa.me/919530730233" target="_blank" rel="noopener">WhatsApp +91 9530730233</a></span>
+    </div>
+  </footer>
+</body>
+</html>

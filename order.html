@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout — GrowthX Tech AI Video Studio</title>
+  <meta name="description" content="Complete your AI Video Studio order.">
+  <meta name="theme-color" content="#08070D">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon.png?v=20261220" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/blizmatt-gx.css?v=20261210e">
+  <link rel="stylesheet" href="/assets/css/blizmatt-order.css?v=20261210e">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="site" id="page">
+    <!-- TOP URGENCY BANNER (exact Blizmatt checkout header) -->
+    <header class="site-header" role="banner">
+      <div class="top-banner">
+        <div class="top-banner-inner">
+          <h2>COMPLETE YOUR ORDER TODAY TO CLAIM YOUR FREE BONUSES WORTH &#8377;1,998</h2>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- TWO-STEP CHECKOUT CARD -->
+      <section class="co-shell-wrap">
+        <a class="co-back" href="/#price">&larr; Back to AI Video Studio</a>
+
+        <div class="co-card">
+          <ol class="co-steps">
+            <li data-co-tab="1" aria-current="step">
+              <span class="n" data-step1-n>1</span>
+              <span><b>Contact</b><small>Your Contact info</small></span>
+            </li>
+            <li data-co-tab="2">
+              <span class="n">2</span>
+              <span><b>Payment</b><small>Of your order</small></span>
+            </li>
+          </ol>
+
+          <!-- STEP 1: CONTACT DETAILS -->
+          <div class="co-body" data-co-panel="1">
+            <form data-co-step1-form novalidate>
+              <div class="co-step1-grid">
+                <div class="co-field full">
+                  <label for="co-fn">Full name <em>*</em></label>
+                  <input id="co-fn" name="full_name" type="text" autocomplete="name" placeholder="Enter your Full Name" required>
+                </div>
+                <div class="co-field full">
+                  <label for="co-ph">Phone <em>*</em></label>
+                  <input id="co-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Enter your Phone Number" required>
+                </div>
+                <div class="co-field full">
+                  <label for="co-em">Email address <em>*</em></label>
+                  <input id="co-em" name="email" type="email" autocomplete="email" placeholder="Enter your Email Address" required>
+                </div>
+              </div>
+              <p class="co-step1-err" data-co-step1-err role="alert"></p>
+              <button type="submit" class="co-next-btn">
+                <strong>&rarr; Next Step</strong>
+                <small>Yes! I want this offer!</small>
+              </button>
+            </form>
+          </div>
+
+          <!-- STEP 2: ORDER SUMMARY & RAZORPAY PAYMENT (wired to studio-order.js) -->
+          <div class="co-body" data-co-panel="2" hidden>
+            <div data-order-step="pay">
+              <div class="contact-card" data-contact-view hidden>
+                <div class="who" data-contact-who></div>
+                <button type="button" class="link-btn" data-contact-edit-btn>Edit</button>
+              </div>
+              <form class="contact-edit" data-contact-form hidden novalidate>
+                <input name="name" type="text" required>
+                <input name="email" type="email" required>
+                <input name="phone" type="tel" required>
+              </form>
+
+              <table class="items">
+                <thead><tr><th>Product</th><th class="qty" aria-label="Quantity"></th><th>Subtotal</th></tr></thead>
+                <tbody data-items></tbody>
+              </table>
+
+              <div class="totals">
+                <div><span>Subtotal</span><span class="amt" data-subtotal></span></div>
+                <div class="grand"><span>Total</span><span class="amt" data-total></span></div>
+              </div>
+
+              <form class="coupon" data-coupon-form novalidate>
+                <div class="coupon-row">
+                  <input name="code" type="text" placeholder="Coupon Code" aria-label="Coupon code" autocomplete="off">
+                  <button type="submit" class="co-apply-btn">Apply</button>
+                </div>
+                <p class="coupon-msg" data-coupon-msg role="status"></p>
+              </form>
+
+              <div class="pay-box">
+                <div class="head">
+                  <span>Razorpay Trusted &amp; Secure Checkout</span>
+                  <span class="rzp">
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 11 3h8l-3 8h-4z" fill="#A855F7"/><path d="M5 21h6l2-6H9z" fill="#6D28D9"/></svg>
+                    Pay by Razorpay
+                  </span>
+                </div>
+                <div class="note">Pay securely via UPI, Credit/Debit Card, Wallet or Internet Banking through Razorpay.</div>
+              </div>
+
+              <p class="order-error" data-order-error role="alert"></p>
+              <button type="button" class="place" data-place-order>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zM9 7a3 3 0 0 1 6 0v2H9V7z"/></svg>
+                <span data-place-label>Place Order</span>
+              </button>
+              <p class="fine">Your licence key and download link are emailed right after payment.<br>By paying you agree to the <a href="/legal/licence-agreement.html">licence agreement</a>.</p>
+            </div>
+
+            <div class="order-done" data-order-step="done" hidden>
+              <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+              <h2>Payment received</h2>
+              <p>Redirecting you to WhatsApp for instant delivery (<strong data-done-email></strong>)...</p>
+              <p>Payment ID: <strong data-done-payment-id></strong></p>
+              <p><a class="co-next-btn" data-done-wa href="https://wa.me/919530730233" style="text-decoration:none;margin-top:14px"><strong>Open WhatsApp Now</strong><small>+91 9530730233</small></a></p>
+              <p style="margin-top:12px">If WhatsApp doesn't open automatically, tap the button above or message <a href="https://wa.me/919530730233" target="_blank" rel="noopener">+91 9530730233</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BELOW-CHECKOUT BLIZMATT SECTIONS (using GrowthX Theme) -->
+      <div class="bzx" id="bzx">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <defs>
+            <symbol id="i-fdown" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.2 4.6v6.5l-2.4-2.4-1.7 1.7 5.3 5.3 5.3-5.3-1.7-1.7-2.4 2.4V6.6z"/></symbol>
+            <symbol id="i-ffilm" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm.5 2.6v2.3h2.1V5.6zm0 5.2v2.4h2.1v-2.4zm0 5.3v2.3h2.1v-2.3zm10.9-10.5v2.3h2.1V5.6zm0 5.2v2.4h2.1v-2.4zm0 5.3v2.3h2.1v-2.3zM10 8.6v6.8l5.4-3.4z"/></symbol>
+            <symbol id="i-fplay" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM9.6 7.4v9.2l7.3-4.6z"/></symbol>
+            <symbol id="i-flock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M7.6 10.5V7.4a4.4 4.4 0 0 1 8.8 0v3.1"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm6 3.4a1.7 1.7 0 0 0-1 3.1V19h2v-2.5a1.7 1.7 0 0 0-1-3.1z"/></symbol>
+            <symbol id="i-finf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z"/></symbol>
+            <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+          </defs>
+        </svg>
+
+        <!-- TRUST STRIP -->
+        <div class="bz-trust">
+          <ul class="w">
+            <li><svg class="i"><use href="#i-fdown"/></svg>Instant download</li>
+            <li><svg class="i"><use href="#i-ffilm"/></svg>49 ready styles</li>
+            <li><svg class="i"><use href="#i-fplay"/></svg>Step-by-step video included</li>
+            <li><svg class="i"><use href="#i-flock"/></svg>Secure checkout</li>
+            <li><svg class="i"><use href="#i-finf"/></svg>Lifetime licence</li>
+          </ul>
+        </div>
+
+        <!-- HOW IT WORKS (3 SIMPLE STEPS) -->
+        <section class="bz-s">
+          <div class="w">
+            <div class="bz-sh">
+              <span class="bz-ey">How it works</span>
+              <h2>From checkout to first video, <span class="hl">in three simple steps.</span></h2>
+            </div>
+            <div class="bz-g3">
+              <div class="bz-c bz-stp">
+                <span class="bz-num">01</span>
+                <h3>Complete checkout</h3>
+                <p class="t">Pay &#8377;499 on a secure Razorpay checkout page. No account needed.</p>
+              </div>
+              <div class="bz-c bz-stp on">
+                <span class="bz-num">02</span>
+                <h3>Get instant delivery</h3>
+                <p class="t">Get your licence key, AI Video Studio download link and both free gifts via email and WhatsApp.</p>
+              </div>
+              <div class="bz-c bz-stp">
+                <span class="bz-num">03</span>
+                <h3>Plug in and use</h3>
+                <p class="t">Open the folder in Claude Code, type one line and get your first finished video.</p>
+              </div>
+            </div>
+            <div class="bz-ctr">
+              <a class="bz-help" href="/support.html">Having issues? <b>Contact Support</b></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIDEO TUTORIAL -->
+        <section class="bz-s">
+          <div class="w">
+            <div class="bz-sh">
+              <span class="bz-eyp">Video tutorial</span>
+              <h2>How to Use AI Video Studio?</h2>
+              <p class="bz-lead">Simply download it, open it in Claude Code and type one line. That's it!</p>
+            </div>
+            <div class="bz-vid">
+              <div class="bz-wt"><i></i><i></i><i></i><span>how-to &middot; how-to-use.mp4</span><b>0:33</b></div>
+              <div class="bz-demo">
+                <video data-src="/assets/video/how-to-use.mp4?v=20261220" data-poster="/assets/video/how-to-use.jpg" preload="auto" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+                <button type="button" class="bz-dpl" aria-label="Play the 33-second how-to video with sound">
+                  <span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+                </button>
+                <span class="bz-dpb" aria-hidden="true"><svg class="i"><use href="#i-vol"/></svg>Watch with sound &middot; 0:33</span>
+              </div>
+              <div class="bz-df" aria-hidden="true"><span>order &rarr; download &rarr; Claude Code &rarr; video</span><span>0:33</span></div>
+            </div>
+            <div class="bz-g3">
+              <div class="bz-c bz-stp">
+                <span class="bz-num">01</span>
+                <h3>Download the studio</h3>
+                <p class="t">After payment, you get an email and WhatsApp message with your licence key, download link and both free gifts.</p>
+              </div>
+              <div class="bz-c bz-stp on">
+                <span class="bz-num">02</span>
+                <h3>Add it to Claude Code</h3>
+                <p class="t">Open the folder in Claude Code and follow the guided setup. Activate your licence key once.</p>
+              </div>
+              <div class="bz-c bz-stp">
+                <span class="bz-num">03</span>
+                <h3>Type one line, get a video</h3>
+                <p class="t">Type <code>make a video about</code> and your topic. Claude writes, voices, animates and renders it.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="bz-s" id="faq">
+          <div class="w">
+            <div class="bz-sh">
+              <span class="bz-ey">Questions</span>
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="bz-fq" data-faq></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- STICKY BOTTOM COUPON BAR -->
+    <div class="co-sticky-bar" role="region" aria-label="Coupon summary">
+      <div class="co-sticky-in">
+        <div class="co-st-left">
+          <div class="co-st-top">
+            <span class="co-st-badge">Get FLAT 10% OFF</span>
+            <span class="co-st-sub">(Limited Time Offer)</span>
+          </div>
+          <div class="co-st-perks">
+            <span>Instant Access</span>
+            <span>Lifetime Validity</span>
+          </div>
+        </div>
+        <div class="co-st-cpn">
+          <b data-co-promo>LIMITED10</b>
+          <button type="button" data-co-copy>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
+            <span>Copy Code</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER LEGAL -->
+    <footer class="footer-legal" role="contentinfo">
+      <div class="footer-legal-inner">
+        <div class="footer-copy">&copy; 2026 GrowthX Tech &middot; Support: <a href="https://wa.me/919530730233" target="_blank" rel="noopener">WhatsApp +91 9530730233</a></div>
+        <ul class="footer-links">
+          <li><a href="/legal/terms.html">Terms</a></li>
+          <li><a href="/legal/privacy.html">Privacy Policy</a></li>
+          <li><a href="/legal/refund.html">Refund Policy</a></li>
+          <li><a href="/legal/licence-agreement.html">Licence Agreement</a></li>
+          <li><a href="/legal/usage-policy.html">Usage Policy</a></li>
+          <li><a href="/support.html">Support</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ATTACHED POP-UP: LIMITED TIME OFFER / GET FLAT 10% OFF -->
+  <div class="gx-pop-bd" id="gx-coupon-popup" hidden role="dialog" aria-modal="true" aria-labelledby="gx-pop-title">
+    <div class="gx-pop-card">
+      <div class="gx-pop-gift" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+          <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"></path>
+        </svg>
+      </div>
+      <button type="button" class="gx-pop-x" id="gx-pop-close" aria-label="Close offer popup">&times;</button>
+      <div class="gx-pop-inner">
+        <span class="gx-pop-pill">LIMITED TIME OFFER</span>
+        <h3 id="gx-pop-title">GET FLAT 10% OFF</h3>
+        <div class="gx-pop-bar">
+          <div class="gx-pop-code" data-co-promo>LIMITED10</div>
+          <button type="button" class="gx-pop-copy" data-co-copy>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
+            <span>Copy Code</span>
+          </button>
+        </div>
+        <div class="gx-pop-tmr" role="timer" aria-label="Offer countdown">
+          <div><b id="gx-pop-min">05</b><span>Minutes</span></div>
+          <div><b id="gx-pop-sec">00</b><span>Seconds</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/studio-config.js?v=20261220b"></script>
+  <script src="/assets/js/meta-pixel.js?v=20261220" defer></script>
+  <script src="/assets/js/studio-order.js?v=20261220d"></script>
+  <script src="/assets/js/blizmatt-order-ui.js?v=20261220" defer></script>
+</body>
+</html>
