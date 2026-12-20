@@ -29,7 +29,7 @@ window.GX_CONFIG = {
   // Razorpay Standard Checkout configured with Pendugpt.shop live key.
   razorpay: {
     keyId: "rzp_live_TjWspxG8PkRKlr",
-    amountPaise: 100,
+    amountPaise: 49900,
     currency: "INR",
     name: "GrowthX Tech",
     description: "GrowthX Tech AI Video Studio (One-Time Payment)"
@@ -54,7 +54,7 @@ window.GX_CONFIG = {
   /* ---------- Pricing ---------- */
   // The live price (price.display) comes from /shop/product, set in the admin.
   // If the API cannot be reached the page shows "See price at checkout".
-  fallbackDisplay: "₹1", // shown when the store API cannot be reached
+  fallbackDisplay: "₹499", // shown when the store API cannot be reached
   compareAtDisplay: null, // optional struck-through price, e.g. "₹2,499" — only if it is a real former price
   // Only shown when set. Use a real, fixed end date — never a resetting timer.
   offerEndsAt: "2026-12-15T23:59:00+05:30", // e.g. "2026-12-31T23:59:59+05:30"
